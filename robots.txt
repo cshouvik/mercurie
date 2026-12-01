@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /go.php
+Allow: /
+
+Sitemap: https://mercurielabs.pro/sitemap.xml

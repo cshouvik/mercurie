@@ -5,7 +5,7 @@ $site = site_config();
 $pageMeta = [
     'title' => 'Partners | Mercurie',
     'description' => 'Explore Mercurie partner platforms and software campaigns.',
-    'canonical' => $site['url'] . '/partners/',
+    'canonical' => $site['url'] . '/?page=partners',
     'og_title' => 'Partners | Mercurie',
     'og_description' => 'Explore Mercurie partner platforms and software campaigns.',
     'stylesheets' => ['assets/css/styles.css'],
@@ -16,8 +16,8 @@ $headerConfig = [
     'show_logo_mark' => true,
     'nav_links' => [
         ['href' => '/', 'label' => 'Home'],
-        ['href' => '/privacy-policy/', 'label' => 'Privacy Policy'],
-        ['href' => '/terms/', 'label' => 'Terms'],
+        ['href' => site_page_url('privacy-policy'), 'label' => 'Privacy Policy'],
+        ['href' => site_page_url('terms'), 'label' => 'Terms'],
     ],
 ];
 

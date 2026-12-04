@@ -5,7 +5,7 @@ $site = site_config();
 $pageMeta = [
     'title' => 'Privacy Policy | Mercurie (DRCS Ventures)',
     'description' => 'Privacy Policy for Mercurie, operated by DRCS Ventures, Bangalore, India.',
-    'canonical' => $site['url'] . '/privacy-policy/',
+    'canonical' => $site['url'] . '/?page=privacy-policy',
     'include_og' => false,
     'stylesheets' => ['assets/css/styles.css'],
 ];
@@ -15,8 +15,8 @@ $headerConfig = [
     'show_logo_mark' => true,
     'nav_links' => [
         ['href' => '/', 'label' => 'Home'],
-        ['href' => '/terms/', 'label' => 'Terms'],
-        ['href' => '/partners/', 'label' => 'Partners'],
+        ['href' => site_page_url('terms'), 'label' => 'Terms'],
+        ['href' => site_page_url('partners'), 'label' => 'Partners'],
     ],
 ];
 

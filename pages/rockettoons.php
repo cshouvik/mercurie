@@ -105,7 +105,7 @@ HTML;
 $pageMeta = [
     'title' => 'RocketToons AI | Animated Video Creator — Mercurie',
     'description' => 'Turn one sentence into a full cartoon episode with consistent characters, 40 AI lip-synced voices, and commercial rights under RocketToons AI.',
-    'canonical' => $site['url'] . '/rockettoons/',
+    'canonical' => $site['url'] . '/?page=rockettoons',
     'og_title' => 'RocketToons AI | Turn One Sentence Into a Full Cartoon Episode',
     'og_description' => 'Create Pixar-style 3D, Anime, and 2D animated videos with locked character consistency and commercial rights.',
     'include_twitter' => true,
@@ -123,7 +123,7 @@ require SITE_ROOT . '/includes/head.php';
     <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-20 items-center justify-between gap-5">
-          <a href="/" class="flex items-center gap-3">
+          <a href="<?= e(site_url('/')) ?>" class="flex items-center gap-3">
             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-lg font-extrabold text-white shadow-lg shadow-indigo-500/20">
               M
             </div>
@@ -134,7 +134,7 @@ require SITE_ROOT . '/includes/head.php';
             <a class="nav-link text-sm font-medium" href="#workflows">Workflows</a>
             <a class="nav-link text-sm font-medium" href="#styles">Styles</a>
             <a class="nav-link text-sm font-medium" href="#calculator">Savings Calculator</a>
-            <a class="nav-link text-sm font-medium" href="#comparison">Comparison</a>
+            <!-- <a class="nav-link text-sm font-medium" href="#comparison">Comparison</a> -->
             <a class="nav-link text-sm font-medium" href="#pricing">Pricing</a>
             <a class="nav-link text-sm font-medium" href="#bonus">Free Bonus</a>
             <a class="nav-link text-sm font-medium" href="#faq">FAQ</a>
@@ -154,7 +154,7 @@ require SITE_ROOT . '/includes/head.php';
             <a class="nav-link text-sm font-medium" href="#workflows">Workflows</a>
             <a class="nav-link text-sm font-medium" href="#styles">Styles</a>
             <a class="nav-link text-sm font-medium" href="#calculator">Savings Calculator</a>
-            <a class="nav-link text-sm font-medium" href="#comparison">Comparison</a>
+            <!-- <a class="nav-link text-sm font-medium" href="#comparison">Comparison</a> -->
             <a class="nav-link text-sm font-medium" href="#pricing">Pricing</a>
             <a class="nav-link text-sm font-medium" href="#bonus">Free Bonus</a>
             <a class="nav-link text-sm font-medium" href="#faq">FAQ</a>
@@ -443,7 +443,7 @@ require SITE_ROOT . '/includes/head.php';
         </div>
       </section>
 
-      <section id="comparison" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <!-- <section id="comparison" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 display-none">
         <div class="mx-auto max-w-3xl text-center">
           <p class="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-700">Comparison</p>
           <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Why RocketToons beats traditional animation</h2>
@@ -487,7 +487,7 @@ require SITE_ROOT . '/includes/head.php';
             <div class="p-5 text-center text-slate-700">Heavy monthly subscriptions</div>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <section id="demo-video" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl py-10 text-center">
@@ -533,7 +533,7 @@ require SITE_ROOT . '/includes/head.php';
               </ul>
 
               <div class="mt-8">
-                <a href="/go.php?page=rockettoons&amp;product=rockettoons-commercial-37" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl border border-indigo-600 bg-white px-5 py-3.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50">Get RocketToons Commercial ($37)</a>
+                <a href="<?= e(site_url('/go.php?page=rockettoons&product=rockettoons-commercial-37')) ?>" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl border border-indigo-600 bg-white px-5 py-3.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50">Get RocketToons Commercial ($37)</a>
                 <p class="mt-3 text-center text-xs text-slate-500">Backed by a 30-day money-back guarantee via JVZoo</p>
               </div>
             </div>
@@ -564,7 +564,7 @@ require SITE_ROOT . '/includes/head.php';
               </ul>
 
               <div class="mt-8">
-                <a href="/go.php?page=rockettoons&amp;product=rockettoons-complete-bundle-347" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110">Get Complete RocketToons Bundle ($347)</a>
+                <a href="<?= e(site_url('/go.php?page=rockettoons&product=rockettoons-complete-bundle-347')) ?>" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110">Get Complete RocketToons Bundle ($347)</a>
                 <p class="mt-3 text-center text-xs text-slate-500">One-time payment · 30-day money-back guarantee via JVZoo</p>
               </div>
             </div>
@@ -595,7 +595,7 @@ require SITE_ROOT . '/includes/head.php';
                 <div id="bonus-form-panel">
                   <form
                     id="bonus-form"
-                    action="/admin/submit.php"
+                    action="<?= e(site_url('/admin/submit.php')) ?>"
                     method="post"
                     class="space-y-4"
                     data-mercurie-form
@@ -664,7 +664,7 @@ require SITE_ROOT . '/includes/head.php';
                     </div>
 
                     <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-                      <a href="/go.php?page=rockettoons&amp;product=rockettoons-commercial-37" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-indigo-500/50 bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500">Continue to RocketToons ($37)</a>
+                      <a href="<?= e(site_url('/go.php?page=rockettoons&product=rockettoons-commercial-37')) ?>" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-indigo-500/50 bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500">Continue to RocketToons ($37)</a>
                       <a href="#pricing" class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-800 px-4 py-3 text-sm font-semibold text-white transition hover:border-slate-500">Compare All Plans</a>
                     </div>
                   </div>
@@ -728,7 +728,7 @@ require SITE_ROOT . '/includes/head.php';
     <footer class="border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <a href="/" class="flex items-center gap-3">
+          <a href="<?= e(site_url('/')) ?>" class="flex items-center gap-3">
             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-lg font-extrabold text-white">M</div>
             <div class="font-display text-xl font-extrabold text-slate-900">Mercurie</div>
           </a>
@@ -739,8 +739,8 @@ require SITE_ROOT . '/includes/head.php';
             <a href="#calculator" class="hover:text-slate-900">Calculator</a>
             <a href="#pricing" class="hover:text-slate-900">Pricing</a>
             <a href="#faq" class="hover:text-slate-900">FAQ</a>
-            <a href="/privacy-policy/" class="hover:text-slate-900">Privacy Policy</a>
-            <a href="/terms/" class="hover:text-slate-900">Terms</a>
+            <a href="<?= e(site_page_url('privacy-policy')) ?>" class="hover:text-slate-900">Privacy Policy</a>
+            <a href="<?= e(site_page_url('terms')) ?>" class="hover:text-slate-900">Terms</a>
             <a href="mailto:<?= e($site['email']) ?>" class="hover:text-slate-900"><?= e($site['email']) ?></a>
           </div>
         </div>

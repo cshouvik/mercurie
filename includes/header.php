@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-$brandHref = $headerConfig['brand_href'] ?? '/';
+$brandHref = site_url((string) ($headerConfig['brand_href'] ?? '/'));
 $showLogoMark = $headerConfig['show_logo_mark'] ?? true;
 $navLinks = $headerConfig['nav_links'] ?? [
-    ['href' => '/#services', 'label' => 'Services'],
-    ['href' => '/#approach', 'label' => 'Why Us'],
-    ['href' => '/#process', 'label' => 'Process'],
-    ['href' => '/#faq', 'label' => 'FAQ'],
-    ['href' => '/partners/', 'label' => 'Partners'],
+    ['href' => site_url('/#solutions'), 'label' => 'Solutions'],
+    ['href' => site_url('/#who-we-serve'), 'label' => 'Who We Serve'],
+    ['href' => site_url('/#process'), 'label' => 'Process'],
+    ['href' => site_url('/#faq'), 'label' => 'FAQ'],
+    ['href' => site_page_url('partners'), 'label' => 'Partners'],
 ];
 $ctaLink = $headerConfig['cta'] ?? null;
 ?>
@@ -27,13 +27,13 @@ $ctaLink = $headerConfig['cta'] ?? null;
 
         <nav class="main-nav" aria-label="Main navigation">
 <?php foreach ($navLinks as $item): ?>
-          <a href="<?= e($item['href']) ?>"><?= e($item['label']) ?></a>
+          <a href="<?= e(site_url((string) $item['href'])) ?>"><?= e($item['label']) ?></a>
 <?php endforeach; ?>
         </nav>
 
 <?php if (is_array($ctaLink)): ?>
         <div class="header-actions">
-          <a href="<?= e($ctaLink['href']) ?>" class="btn btn-primary"><?= e($ctaLink['label']) ?></a>
+          <a href="<?= e(site_url((string) $ctaLink['href'])) ?>" class="btn btn-primary"><?= e($ctaLink['label']) ?></a>
         </div>
 <?php endif; ?>
       </div>

@@ -1,5 +1,8 @@
 (function () {
-  const DEFAULT_ENDPOINT = '/admin/submit.php';
+  const DEFAULT_ENDPOINT =
+    (window.MERCURIE_TRACKING_CONFIG && window.MERCURIE_TRACKING_CONFIG.submitEndpoint) || '/admin/submit.php';
+  const DEFAULT_GO_ENDPOINT =
+    (window.MERCURIE_TRACKING_CONFIG && window.MERCURIE_TRACKING_CONFIG.goEndpoint) || '/go.php';
 
   function getStatusNode(form) {
     const selector = form.dataset.statusSelector;
@@ -175,7 +178,7 @@
       if (mode === 'drawer') {
         unlockBonusDrawer(form);
       } else if (mode === 'replace-offer') {
-        const offerRaw = form.dataset.offerUrl || '/go.php';
+        const offerRaw = form.dataset.offerUrl || DEFAULT_GO_ENDPOINT;
         const offerUrl = tracking ? tracking.decorateOfferUrl(offerRaw) : offerRaw;
         const offerLabel = form.dataset.offerLabel || 'Continue to Offer →';
         form.innerHTML = `

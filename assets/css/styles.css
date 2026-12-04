@@ -1027,6 +1027,8 @@ textarea:focus {
   color: var(--muted);
 }
 
+.footer-links a[href*="page=partners"],
+.footer-links a[href$="/partners/"],
 .footer-links a[href="partners.html"] {
   font-size: 0.75rem;
 }

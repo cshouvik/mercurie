@@ -58,7 +58,7 @@ function submit_send_response(int $statusCode, array $payload, string $fallbackF
     $ok = !empty($payload['ok']);
     $title = $ok ? 'Request Confirmed' : 'Submission Error';
     $message = htmlspecialchars((string) ($payload['message'] ?? ($ok ? 'Lead captured successfully.' : 'Something went wrong.')), ENT_QUOTES, 'UTF-8');
-    $backHref = $isSameHost ? htmlspecialchars($referer, ENT_QUOTES, 'UTF-8') : '/';
+    $backHref = $isSameHost ? htmlspecialchars($referer, ENT_QUOTES, 'UTF-8') : htmlspecialchars(site_url('/'), ENT_QUOTES, 'UTF-8');
 
     echo "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{$title}</title></head>"
         . "<body style=\"font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;\">"

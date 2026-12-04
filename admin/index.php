@@ -74,8 +74,8 @@ $partners = site_active_partners();
         <h3>Access by category</h3>
         <p class="muted">Open the live pages for each category from here.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
-          <a class="nav-link" href="/" target="_blank" rel="noopener">Main Website</a>
-          <a class="nav-link" href="/partners/" target="_blank" rel="noopener">Partners Directory</a>
+          <a class="nav-link" href="<?= e(site_url('/')) ?>" target="_blank" rel="noopener">Main Website</a>
+          <a class="nav-link" href="<?= e(site_page_url('partners')) ?>" target="_blank" rel="noopener">Partners Directory</a>
           <?php foreach ($partners as $partner): ?>
             <a class="nav-link" href="<?= e($partner['url']) ?>" target="_blank" rel="noopener"><?= e($partner['name']) ?></a>
           <?php endforeach; ?>

@@ -1,24 +1,25 @@
+DirectoryIndex index.php index.html
 Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Legacy .html URLs -> clean PHP routes (301 permanent redirect for SEO)
+    # Legacy .html URLs -> index.php routes (301 permanent redirect for SEO)
     RewriteRule ^index\.html$ / [R=301,L]
-    RewriteRule ^partners\.html$ /partners/ [R=301,L]
-    RewriteRule ^privacy-policy\.html$ /privacy-policy/ [R=301,L]
-    RewriteRule ^terms\.html$ /terms/ [R=301,L]
-    RewriteRule ^refnow/index\.html$ /refnow/ [R=301,L]
-    RewriteRule ^rockettoons/index\.html$ /rockettoons/ [R=301,L]
+    RewriteRule ^partners\.html$ /?page=partners [R=301,L]
+    RewriteRule ^privacy-policy\.html$ /?page=privacy-policy [R=301,L]
+    RewriteRule ^terms\.html$ /?page=terms [R=301,L]
+    RewriteRule ^refnow/index\.html$ /?page=refnow [R=301,L]
+    RewriteRule ^rockettoons/index\.html$ /?page=rockettoons [R=301,L]
 
     # Dynamic XML sitemap
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
-    # Serve existing files (CSS, JS, SVG, admin/*.php, go.php, etc.) directly
+    # Serve existing files (CSS, JS, SVG, admin/*.php, go.php, route entrypoints, etc.) directly
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
     # Route all clean page URLs through index.php
-    RewriteRule ^ index.php [L]
+    RewriteRule ^ index.php [QSA,L]
 </IfModule>

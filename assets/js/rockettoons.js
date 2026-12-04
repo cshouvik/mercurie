@@ -52,6 +52,11 @@ if (mobileMenuButton && mobileMenu) {
   mobileMenuButton.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');
   });
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+  });
 }
 
 const faqQuestions = document.querySelectorAll('.faq-question');

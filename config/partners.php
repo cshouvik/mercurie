@@ -17,7 +17,8 @@ function site_partners(): array
         'refnow' => [
             'name' => 'RefNow',
             'slug' => 'refnow',
-            'url' => '/refnow/',
+            'path' => '/?page=refnow',
+            'url' => site_page_url('refnow'),
             'view' => SITE_ROOT . '/pages/refnow.php',
             'tagline' => 'Automated Word-of-Mouth Referral Engine',
             'category' => 'Referral & Retention',
@@ -44,7 +45,8 @@ function site_partners(): array
         'rockettoons' => [
             'name' => 'Rocket Toons',
             'slug' => 'rockettoons',
-            'url' => '/rockettoons/',
+            'path' => '/?page=rockettoons',
+            'url' => site_page_url('rockettoons'),
             'view' => SITE_ROOT . '/pages/rockettoons.php',
             'tagline' => 'AI Cartoon & Animated Video Creator',
             'category' => 'AI Video & Creative',

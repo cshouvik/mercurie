@@ -73,14 +73,101 @@ function e(?string $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
+function site_base_path(): string
+{
+    static $basePath = null;
+    if ($basePath !== null) {
+        return $basePath;
+    }
+
+    if (PHP_SAPI === 'cli') {
+        $basePath = '';
+        return $basePath;
+    }
+
+    $realRoot = realpath(SITE_ROOT);
+    $docRootRaw = (string) ($_SERVER['DOCUMENT_ROOT'] ?? '');
+    $realDocRoot = $docRootRaw !== '' ? realpath($docRootRaw) : false;
+
+    if ($realRoot !== false && $realDocRoot !== false) {
+        $normRoot = str_replace('\\', '/', rtrim($realRoot, '/\\'));
+        $normDoc = str_replace('\\', '/', rtrim($realDocRoot, '/\\'));
+        if ($normRoot === $normDoc) {
+            $basePath = '';
+            return $basePath;
+        }
+        if (strpos($normRoot, $normDoc . '/') === 0) {
+            $basePath = substr($normRoot, strlen($normDoc));
+            return $basePath;
+        }
+    }
+
+    $scriptFilename = (string) ($_SERVER['SCRIPT_FILENAME'] ?? '');
+    $realScript = $scriptFilename !== '' ? realpath($scriptFilename) : false;
+    $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+
+    if ($realRoot !== false && $realScript !== false && $scriptName !== '') {
+        $normRoot = str_replace('\\', '/', rtrim($realRoot, '/\\'));
+        $normScript = str_replace('\\', '/', $realScript);
+        if (strpos($normScript, $normRoot . '/') === 0) {
+            $relScript = substr($normScript, strlen($normRoot));
+            if ($relScript !== '' && substr($scriptName, -strlen($relScript)) === $relScript) {
+                $prefix = substr($scriptName, 0, -strlen($relScript));
+                $basePath = rtrim($prefix, '/');
+                return $basePath;
+            }
+        }
+    }
+
+    $basePath = '';
+    return $basePath;
+}
+
+function site_url(string $path = '/'): string
+{
+    if ($path === '') {
+        $path = '/';
+    }
+
+    if (
+        $path[0] === '#'
+        || preg_match('#^(?:[a-z][a-z0-9+.-]*:|//)#i', $path) === 1
+    ) {
+        return $path;
+    }
+
+    $normalized = '/' . ltrim($path, '/');
+    $basePath = site_base_path();
+    if ($basePath !== '' && ($normalized === $basePath || strpos($normalized, $basePath . '/') === 0)) {
+        return $normalized;
+    }
+
+    return $basePath . $normalized;
+}
+
+function site_page_url(string $page = '', string $fragment = ''): string
+{
+    $cleanPage = trim($page, "/ \t\n\r\0\x0B");
+    $url = ($cleanPage === '' || $cleanPage === 'home' || $cleanPage === 'index')
+        ? site_url('/')
+        : site_url('/?page=' . rawurlencode($cleanPage));
+
+    if ($fragment !== '') {
+        $url .= '#' . ltrim($fragment, '#');
+    }
+
+    return $url;
+}
+
 function site_asset(string $relativePath): string
 {
     $clean = '/' . ltrim($relativePath, '/');
     $fullPath = SITE_ROOT . $clean;
+    $url = site_url($clean);
     if (is_file($fullPath)) {
-        return $clean . '?v=' . filemtime($fullPath);
+        return $url . '?v=' . filemtime($fullPath);
     }
-    return $clean;
+    return $url;
 }
 
 function site_storage_dir(): string

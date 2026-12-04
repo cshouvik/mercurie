@@ -5,7 +5,7 @@ $site = site_config();
 $pageMeta = [
     'title' => 'Terms of Service | Mercurie (DRCS Ventures)',
     'description' => 'Terms of Service and Disclosures for Mercurie, operated by DRCS Ventures, Bangalore, India.',
-    'canonical' => $site['url'] . '/terms/',
+    'canonical' => $site['url'] . '/?page=terms',
     'include_og' => false,
     'stylesheets' => ['assets/css/styles.css'],
 ];
@@ -15,8 +15,8 @@ $headerConfig = [
     'show_logo_mark' => true,
     'nav_links' => [
         ['href' => '/', 'label' => 'Home'],
-        ['href' => '/privacy-policy/', 'label' => 'Privacy Policy'],
-        ['href' => '/partners/', 'label' => 'Partners'],
+        ['href' => site_page_url('privacy-policy'), 'label' => 'Privacy Policy'],
+        ['href' => site_page_url('partners'), 'label' => 'Partners'],
     ],
 ];
 
@@ -34,7 +34,7 @@ require SITE_ROOT . '/includes/header.php';
             <h2>1. Acceptance of Terms</h2>
             <p>
               By accessing this website or submitting an inquiry through Mercurie (operated by <strong>DRCS Ventures</strong>, Bangalore, India), you agree to these Terms of Service and our
-              <a href="/privacy-policy/">Privacy Policy</a>.
+              <a href="<?= e(site_page_url('privacy-policy')) ?>">Privacy Policy</a>.
             </p>
 
             <h2>2. Services &amp; Information</h2>

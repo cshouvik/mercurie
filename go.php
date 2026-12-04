@@ -45,7 +45,7 @@ $parsed = $targetUrl !== '' ? parse_url($targetUrl) : false;
 $scheme = is_array($parsed) ? strtolower((string) ($parsed['scheme'] ?? '')) : '';
 
 if (!in_array($scheme, ['http', 'https'], true)) {
-    header('Location: /', true, 302);
+    header('Location: ' . site_url('/'), true, 302);
     exit;
 }
 

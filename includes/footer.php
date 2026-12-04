@@ -12,7 +12,9 @@ $trackingClientConfig = [
     'googleAdsLeadLabel' => $site['google_ads_lead_label'],
     'googleAdsCheckoutLabel' => $site['google_ads_checkout_label'],
     'requireConsentBanner' => $site['require_consent_banner'],
-    'privacyPolicyUrl' => '/privacy-policy/',
+    'privacyPolicyUrl' => site_page_url('privacy-policy'),
+    'submitEndpoint' => site_url('/admin/submit.php'),
+    'goEndpoint' => site_url('/go.php'),
 ];
 ?>
 <?php if ($useDefaultFooter): ?>
@@ -20,9 +22,9 @@ $trackingClientConfig = [
       <div class="container footer-inner">
         <p>© <?= date('Y') ?> <?= e($site['name']) ?> · Operated by <?= e($site['operator']) ?>, <?= e($site['location']) ?>. All rights reserved.</p>
         <div class="footer-links">
-          <a href="/privacy-policy/">Privacy Policy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/partners/">Partners</a>
+          <a href="<?= e(site_page_url('privacy-policy')) ?>">Privacy Policy</a>
+          <a href="<?= e(site_page_url('terms')) ?>">Terms</a>
+          <a href="<?= e(site_page_url('partners')) ?>">Partners</a>
           <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a>
         </div>
       </div>

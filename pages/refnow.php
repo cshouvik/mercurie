@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 $site = site_config();
 $partner = site_find_partner('refnow') ?? [];
-$offerUrl = (string) ($partner['default_offer_url'] ?? '/go.php?page=refnow&product=referralnow-mega-bundle');
+$offerUrl = (string) ($partner['default_offer_url'] ?? site_url('/go.php?page=refnow&product=referralnow-mega-bundle'));
 
 $pageMeta = [
     'title' => 'ReferralNow | Automated Word-of-Mouth Referral Engine — Mercurie',
     'description' => 'Turn customers into a measurable referral channel across storefronts, funnels, and local counters with ReferralNow.',
-    'canonical' => $site['url'] . '/refnow/',
+    'canonical' => $site['url'] . '/?page=refnow',
     'og_title' => 'ReferralNow | Automated Word-of-Mouth Referral Engine',
     'og_description' => 'Turn customers into a measurable referral channel across storefronts, funnels, and local counters with ReferralNow.',
     'include_twitter' => true,
@@ -23,7 +23,7 @@ require SITE_ROOT . '/includes/head.php';
 ?>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand-wrap" style="text-decoration:none;color:inherit;">
+        <a href="<?= e(site_url('/')) ?>" class="brand-wrap" style="text-decoration:none;color:inherit;">
           <div class="brand-mark">M</div>
           <div class="brand-text">Mercurie</div>
         </a>
@@ -471,7 +471,7 @@ require SITE_ROOT . '/includes/head.php';
                 class="form-inline"
                 id="cta-form"
                 method="post"
-                action="/admin/submit.php"
+                action="<?= e(site_url('/admin/submit.php')) ?>"
                 data-mercurie-form
                 data-status-selector="#cta-form + .signup-status"
               >
@@ -661,7 +661,7 @@ require SITE_ROOT . '/includes/head.php';
               <div class="bundle-user-line">Godswill Okoyomon <span class="verified-pip">Verified</span></div>
               <p class="bundle-desc">High-volume referral engine with premium offers, advanced tracking, and full automation support.</p>
               <div class="price"><strong>$97.00</strong></div>
-              <a href="/go.php?page=refnow&amp;product=referralnow-mega-bundle" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Mega Bundle</a>
+              <a href="<?= e(site_url('/go.php?page=refnow&product=referralnow-mega-bundle')) ?>" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Mega Bundle</a>
             </article>
 
             <article class="pricing-card bundle-card">
@@ -670,7 +670,7 @@ require SITE_ROOT . '/includes/head.php';
               <div class="bundle-user-line">Godswill Okoyomon <span class="verified-pip">Verified</span></div>
               <p class="bundle-desc">Lean referral setup tailored for a faster launch, cleaner payout logic, and predictable growth loops.</p>
               <div class="price"><strong>$49.00</strong></div>
-              <a href="/go.php?page=refnow&amp;product=referralnow-premium" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Premium</a>
+              <a href="<?= e(site_url('/go.php?page=refnow&product=referralnow-premium')) ?>" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Premium</a>
             </article>
 
             <article class="pricing-card bundle-card">
@@ -679,7 +679,7 @@ require SITE_ROOT . '/includes/head.php';
               <div class="bundle-user-line">Godswill Okoyomon <span class="verified-pip">Verified</span></div>
               <p class="bundle-desc">Flexible split-payment bundle for teams that want a premium referral setup with lower upfront friction.</p>
               <div class="price"><strong>$199.00</strong></div>
-              <a href="/go.php?page=refnow&amp;product=referralnow-bundle-split-pay" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Bundle (Split Pay)</a>
+              <a href="<?= e(site_url('/go.php?page=refnow&product=referralnow-bundle-split-pay')) ?>" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Bundle (Split Pay)</a>
             </article>
 
             <article class="pricing-card bundle-card">
@@ -688,7 +688,7 @@ require SITE_ROOT . '/includes/head.php';
               <div class="bundle-user-line">Godswill Okoyomon <span class="verified-pip">Verified</span></div>
               <p class="bundle-desc">A premium, higher-ticket referral package built for larger funnels, full campaign support, and scale-ready ops.</p>
               <div class="price"><strong>$375.49</strong></div>
-              <a href="/go.php?page=refnow&amp;product=referralnow-bundle" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Bundle</a>
+              <a href="<?= e(site_url('/go.php?page=refnow&product=referralnow-bundle')) ?>" class="btn btn-primary product-button" rel="noopener noreferrer">ReferralNow Bundle</a>
             </article>
           </div>
         </div>
@@ -738,7 +738,7 @@ require SITE_ROOT . '/includes/head.php';
                   class="bonus-form"
                   data-form="bonus"
                   method="post"
-                  action="/admin/submit.php"
+                  action="<?= e(site_url('/admin/submit.php')) ?>"
                   data-mercurie-form
                   data-success-mode="replace-offer"
                   data-offer-url="<?= e($offerUrl) ?>"
@@ -831,9 +831,9 @@ require SITE_ROOT . '/includes/head.php';
         <div>
           <h3>Legal</h3>
           <ul>
-            <li><a href="/privacy-policy/">Privacy Policy</a></li>
-            <li><a href="/terms/">Terms</a></li>
-            <li><a href="/privacy-policy/#security">Security</a></li>
+            <li><a href="<?= e(site_page_url('privacy-policy')) ?>">Privacy Policy</a></li>
+            <li><a href="<?= e(site_page_url('terms')) ?>">Terms</a></li>
+            <li><a href="<?= e(site_page_url('privacy-policy', 'security')) ?>">Security</a></li>
             <li><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li>
           </ul>
         </div>

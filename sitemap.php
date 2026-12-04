@@ -11,15 +11,16 @@ $urls = [
 ];
 
 foreach (site_active_partners() as $partner) {
+    $partnerPath = (string) ($partner['path'] ?? ('/' . trim((string) ($partner['slug'] ?? ''), '/') . '/'));
     $urls[] = [
-        'loc' => $siteUrl . $partner['url'],
+        'loc' => $siteUrl . $partnerPath,
         'priority' => (string) ($partner['sitemap_priority'] ?? '0.8'),
     ];
 }
 
-$urls[] = ['loc' => $siteUrl . '/partners/', 'priority' => '0.6'];
-$urls[] = ['loc' => $siteUrl . '/privacy-policy/', 'priority' => '0.3'];
-$urls[] = ['loc' => $siteUrl . '/terms/', 'priority' => '0.3'];
+$urls[] = ['loc' => $siteUrl . '/?page=partners', 'priority' => '0.6'];
+$urls[] = ['loc' => $siteUrl . '/?page=privacy-policy', 'priority' => '0.3'];
+$urls[] = ['loc' => $siteUrl . '/?page=terms', 'priority' => '0.3'];
 
 header('Content-Type: application/xml; charset=UTF-8');
 echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
